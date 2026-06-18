@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import "./MemoriesScreen.css";
 
 type MemoriesScreenProps = {
@@ -85,6 +86,7 @@ const MEMORIES: Memory[] = [
 
 function MemoriesScreen({ herName, onContinue }: MemoriesScreenProps) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const selectedMemory =
     selectedIndex !== null ? MEMORIES[selectedIndex] : null;
@@ -148,6 +150,48 @@ function MemoriesScreen({ herName, onContinue }: MemoriesScreenProps) {
 
       return (currentIndex + 1) % MEMORIES.length;
     });
+  };
+
+  const handleLightboxTouchStart = (
+    event: React.TouchEvent<HTMLDivElement>,
+  ) => {
+    const touch = event.touches[0];
+
+    if (!touch) {
+      return;
+    }
+
+    touchStartRef.current = {
+      x: touch.clientX,
+      y: touch.clientY,
+    };
+  };
+
+  const handleLightboxTouchEnd = (
+    event: React.TouchEvent<HTMLDivElement>,
+  ) => {
+    const start = touchStartRef.current;
+    const touch = event.changedTouches[0];
+
+    touchStartRef.current = null;
+
+    if (!start || !touch) {
+      return;
+    }
+
+    const deltaX = touch.clientX - start.x;
+    const deltaY = touch.clientY - start.y;
+
+    if (Math.abs(deltaX) < 50 || Math.abs(deltaY) > 80) {
+      return;
+    }
+
+    if (deltaX < 0) {
+      showNextMemory();
+      return;
+    }
+
+    showPreviousMemory();
   };
 
   return (
@@ -262,13 +306,17 @@ function MemoriesScreen({ herName, onContinue }: MemoriesScreenProps) {
         </section>
       </section>
 
-      {selectedMemory && selectedIndex !== null && (
+      {selectedMemory &&
+        selectedIndex !== null &&
+        createPortal(
         <div
           className="memory-lightbox"
           role="dialog"
           aria-modal="true"
           aria-label={`Foto ${selectedMemory.title}`}
           onClick={() => setSelectedIndex(null)}
+          onTouchStart={handleLightboxTouchStart}
+          onTouchEnd={handleLightboxTouchEnd}
         >
           <button
             type="button"
@@ -320,7 +368,8 @@ function MemoriesScreen({ herName, onContinue }: MemoriesScreenProps) {
           >
             ›
           </button>
-        </div>
+        </div>,
+        document.body,
       )}
     </main>
   );

@@ -406,14 +406,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   background: rgba(17, 6, 11, 0.93);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  overscroll-behavior: contain;
+  touch-action: pan-y;
   animation: memory-lightbox-enter 230ms ease both;
 }
 
 .memory-lightbox-content {
-  width: min(100%, 720px);
+  width: min(100%, 780px);
   max-height: min(86vh, calc(100vh - 120px));
   max-height: 86svh;
   max-height: min(
@@ -425,6 +428,7 @@
   );
   display: flex;
   flex-direction: column;
+  min-height: 0;
   overflow: hidden;
   border: 1px solid rgba(255, 224, 234, 0.18);
   border-radius: 18px;
@@ -434,6 +438,8 @@
 
 .memory-lightbox-content img {
   width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
   max-height: 65vh;
   max-height: 65svh;
   max-height: 65dvh;
@@ -442,6 +448,7 @@
 }
 
 .memory-lightbox-text {
+  flex: 0 0 auto;
   padding: 19px 23px 22px;
   text-align: center;
 }
@@ -489,23 +496,38 @@
 .memory-lightbox-navigation {
   position: absolute;
   top: 50%;
-  width: 48px;
-  height: 48px;
+  z-index: 2;
+  width: 54px;
+  height: 54px;
   border: 1px solid rgba(255, 224, 234, 0.2);
   border-radius: 50%;
   color: #fff1ed;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.11);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 2rem;
+  font-size: 2.2rem;
   transform: translateY(-50%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease;
+}
+
+.memory-lightbox-navigation:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-50%) scale(1.04);
+}
+
+.memory-lightbox-navigation:active {
+  transform: translateY(-50%) scale(0.97);
 }
 
 .memory-lightbox-previous {
-  left: 23px;
+  left: max(24px, calc((100vw - 920px) / 2));
 }
 
 .memory-lightbox-next {
-  right: 23px;
+  right: max(24px, calc((100vw - 920px) / 2));
 }
 
 /* Decorations */
@@ -686,6 +708,7 @@
   .memory-lightbox {
     padding-right: max(10px, env(safe-area-inset-right));
     padding-left: max(10px, env(safe-area-inset-left));
+    align-items: center;
   }
 
   .memory-lightbox-navigation {
@@ -715,6 +738,7 @@
       )
     );
     margin-bottom: 58px;
+    width: min(100%, 430px);
   }
 
   .memory-lightbox-content img {
@@ -768,6 +792,10 @@
   .memory-photo,
   .memory-photo-overlay,
   .memories-continue-button {
+    transition: none;
+  }
+
+  .memory-lightbox-navigation {
     transition: none;
   }
 }
