@@ -1,0 +1,107 @@
+.app-shell {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background-color: #170a11;
+}
+
+.screen-transition {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  animation: screen-transition-enter 700ms
+    cubic-bezier(0.22, 0.85, 0.32, 1) both;
+}
+
+.tap-heart-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tap-heart {
+  position: fixed;
+  color: #f5b4c9;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.45rem;
+  text-shadow:
+    0 0 9px rgba(255, 222, 232, 0.75),
+    0 0 20px rgba(228, 116, 153, 0.4);
+  translate: -50% -50%;
+  animation: tap-heart-float 900ms ease-out forwards;
+}
+
+@keyframes screen-transition-enter {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(15px) scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tap-heart-float {
+  0% {
+    opacity: 0;
+    translate: -50% -25%;
+    transform: scale(0.55);
+  }
+
+  20% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+
+  100% {
+    opacity: 0;
+    translate: -50% -110px;
+    transform: scale(1.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen-transition,
+  .tap-heart {
+    animation: none;
+  }
+
+  .tap-heart {
+    display: none;
+  }
+}
+
+@media (max-width: 950px) and (max-height: 500px) and (orientation: landscape) {
+  .app-shell .countdown-screen,
+  .app-shell .gift-screen,
+  .app-shell .special-day-screen,
+  .app-shell .letter-screen,
+  .app-shell .celebrate-screen,
+  .app-shell .garden-screen,
+  .app-shell .memories-screen,
+  .app-shell .wishes-screen,
+  .app-shell .closing-screen {
+    padding-top: max(24px, env(safe-area-inset-top));
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+  }
+
+  .app-shell .countdown-screen,
+  .app-shell .gift-screen,
+  .app-shell .special-day-screen,
+  .app-shell .closing-screen {
+    align-items: flex-start;
+  }
+
+  .app-shell .special-day-screen {
+    justify-content: flex-start;
+  }
+}
